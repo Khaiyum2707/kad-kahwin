@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "kad-kahwin-484f4"
+  },
+  "targets": {
+    "kad-kahwin-484f4": {
+      "hosting": {
+        "main-site": [
+          "ezzaishak.site"
+        ],
+        "redirect-site": [
+          "ekad-kahwin.site"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

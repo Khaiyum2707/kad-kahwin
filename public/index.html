@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perkahwinan Ezza & Yunus</title>
+    <link rel="icon" type="image/png" href="gallery/E&Y.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        .opening-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1616954322489-41372a874a34?q=80&w=1887') no-repeat center center/cover;
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            transition: opacity 1.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="opening-overlay" class="opening-overlay">
+        <!-- Top Right Flower -->
+        <img src="flowers.png" alt="flowers" class="flower top-right">
+
+        <!-- Bottom Left Flower -->
+        <img src="flowers.png" alt="flowers" class="flower bottom-left">
+        <div class="overlay1"></div>
+        <div class="opening-content">
+            <h4>Walimatul urus</h4>
+            <h1><span id="openingBrideName"></span> & <span id="openingGroomName"></span></h1>
+            <button id="openInvitationBtn" class="button">Buka</button>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+
+    <nav class="floating-nav" id="floatingNav">
+        <a href="#couple" class="nav-item"><span>🤍</span>Pasangan</a>
+        <a href="#events" class="nav-item"><span>🗓️</span>Aturcara</a>
+        <a href="#rsvp" class="nav-item"><span>✅</span>RSVP</a> <a href="#wishes"
+            class="nav-item"><span>💌</span>Ucapan</a>
+        <a href="#gallery" class="nav-item"><span>🖼️</span>Galeri</a>
+        <button id="musicToggleButton" class="nav-item"
+            style="background:none; border:none; padding:0; font-family: inherit; cursor: pointer;">
+            <span>🎵</span>Lagu
+        </button>
+    </nav>
+
+    <main>
+
+        <section class="hero-section">
+            <div class="overlay"></div>
+            <div class="hero-content">
+                <h4>Jemputan <br> Majlis Perkahwinan</h4>
+                <h1><span id="brideName"></span></h1>
+                <span class="ampersand">&</span>
+                <h1><span id="groomName"></span></h1>
+                <div class="date-box"><span id="heroDate"></span></div>
+            </div>
+            <a href="#couple" class="scroll-down">↓</a>
+        </section>
+
+             <section id="jemputan" class="text-section invitation-text" data-aos="fade-up">
+            <p class="greeting">Assalamualaikum & Salam Sejahtera</p>
+            <p class="parents-intro">Dengan penuh kesyukuran, kami:</p>
+            <p class="parents-names">
+                Ahmad Ishak bin Mohd Salleh<br>&<br>Nor Aizah bt Ahmad Nuri
+            </p>
+            <p class="invite-text">menjemput</p>
+            <p class="guest-title">Dato' / Datin / Tuan / Puan / Encik / Cik</p>
+            <p class="invite-text">ke majlis perkahwinan puteri kami</p>
+        </section>
+
+        <section id="couple" class="couple-section" data-aos="fade-up">
+            <h2>Pasangan Mempelai</h2>
+            <div class="couple-container" id="coupleDetails"></div>
+        </section>
+
+        <section id="events" class="events-section" data-aos="fade-up">
+            <h2>Butiran Majlis</h2>
+            <div class="events-container" id="eventsContainer"></div>
+        </section>
+
+        <section id="countdown" class="countdown-section" data-aos="fade-up">
+            <h2>Menghitung Hari</h2>
+            <div class="timer">
+                <div><span id="countdown-days">0</span> Hari</div>
+                <div><span id="countdown-hours">0</span> Jam</div>
+                <div><span id="countdown-minutes">0</span> Minit</div>
+                <div><span id="countdown-seconds">0</span> Saat</div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery-section" data-aos="fade-up">
+            <h2>Galeri Kami</h2>
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper" id="gallery-wrapper"></div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+
+        <section id="rsvp" class="rsvp-section" data-aos="fade-up">
+            <h2>RSVP</h2>
+            <p class="rsvp-intro">Adakah anda akan hadir atau tidak hadir pada majlis tersebut ?</p>
+
+            <div id="rsvp-choice" class="rsvp-choice">
+                <button id="btnHadir" class="button">Hadir</button>
+                <button id="btnTakHadir" class="button button-secondary">Tak Hadir</button>
+            </div>
+
+            <div id="rsvp-details-form" class="rsvp-form" style="display: none;">
+                <input type="text" id="rsvpName" placeholder="Nama Penuh" required>
+                <input type="tel" id="rsvpPhone" placeholder="No. Telefon (e.g., 0123456789)">
+                <div class="pax-group">
+                    <div class="pax-input">
+                        <label for="rsvpAdults">Dewasa (Adults)</label>
+                        <input type="number" id="rsvpAdults" value="1" min="1">
+                    </div>
+                    <div class="pax-input">
+                        <label for="rsvpChildren">Kanak-kanak (Children)</label>
+                        <input type="number" id="rsvpChildren" value="0" min="0">
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button id="submitHadirBtn" class="button">Hantar</button>
+                    <button id="cancelHadirBtn" class="button button-secondary">Batal</button>
+                </div>
+            </div>
+
+            <div id="tak-hadir-form" class="rsvp-form" style="display: none;">
+                <input type="text" id="takHadirName" placeholder="Nama Penuh" required>
+                <div class="form-buttons">
+                    <button id="submitTakHadirBtn" class="button">Hantar</button>
+                    <button id="cancelTakHadirBtn" class="button button-secondary">Batal</button>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="wishes" class="wishes-section" data-aos="fade-up">
+            <h2>Ucapan & Doa</h2>
+            <div class="wishes-form">
+                <input type="text" id="wishName" placeholder="Nama Anda">
+                <textarea id="wishMessage" rows="4" placeholder="Tinggalkan ucapan anda di sini..."></textarea>
+                <button id="submitWishBtn" class="button">Hantar Ucapan</button>
+            </div>
+            <div class="wishes-list" id="wishesList"></div>
+        </section>
+
+        <section id="contact" class="contact-section" data-aos="fade-up">
+            <h2 style="color: white;">Hubungi Kami</h2>
+            <p class="contact-intro">Untuk makluman, sila hubungi :</p>
+            <ul class="contact-list" id="contact-list">
+            </ul>
+        </section>
+
+           <section id="bismillah" class="text-section" data-aos="fade-up">
+            <p class="bismillah-text">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia<br>menciptakan untukmu pasangan-pasangan dari<br> jenismu sendiri,agar kamu cenderung dan merasa <br>tenteram kepadanya, dan Dia menjadikan di antaramu <br>rasa kasih dan sayang. Sesungguhnya pada yang <br>demikian itu benar-benar terdapat tanda-tanda<br> bagi kaum yang berfikir."</p>
+            <p class="surah">(Ar-Rum: 21)</p>
+        </section>
+
+        <footer>
+            <p>Terima kasih atas doa dan kehadiran anda.</p>
+            <h3><span id="footerBrideName"></span> & <span id="footerGroomName"></span></h3>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script type="module">
+        // Firebase Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCQv1ror5-M9lafUvlbDX5bUgHz_UUKzFc",
+            authDomain: "kad-kahwin-484f4.firebaseapp.com",
+            projectId: "kad-kahwin-484f4",
+            storageBucket: "kad-kahwin-484f4.appspot.com",
+            messagingSenderId: "351179677530",
+            appId: "1:351179677530:web:ae7935170da4c0aecfdd63",
+            measurementId: "G-NE9L8XW0N2"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // =================================================================
+        // === NEW: RSVP LOGIC (FIREBASE) ===
+        // =================================================================
+        const rsvpChoiceDiv = document.getElementById('rsvp-choice');
+
+        // "Hadir" (Attending) Form Elements
+        const rsvpDetailsForm = document.getElementById('rsvp-details-form');
+        const btnHadir = document.getElementById('btnHadir');
+        const submitHadirBtn = document.getElementById('submitHadirBtn');
+        const cancelHadirBtn = document.getElementById('cancelHadirBtn');
+        const rsvpNameInput = document.getElementById('rsvpName');
+        const rsvpPhoneInput = document.getElementById('rsvpPhone');
+        const rsvpAdultsInput = document.getElementById('rsvpAdults');
+        const rsvpChildrenInput = document.getElementById('rsvpChildren');
+
+        // "Tak Hadir" (Not Attending) Form Elements
+        const takHadirForm = document.getElementById('tak-hadir-form');
+        const btnTakHadir = document.getElementById('btnTakHadir');
+        const submitTakHadirBtn = document.getElementById('submitTakHadirBtn');
+        const cancelTakHadirBtn = document.getElementById('cancelTakHadirBtn');
+        const takHadirNameInput = document.getElementById('takHadirName');
+
+        const rsvpsCollection = collection(db, "rsvps");
+
+        // --- Helper Functions ---
+        function showElement(el) { el.style.display = 'flex'; }
+        function hideElement(el) { el.style.display = 'none'; }
+
+        function showChoiceButtons() {
+            hideElement(rsvpDetailsForm);
+            hideElement(takHadirForm);
+            showElement(rsvpChoiceDiv);
+        }
+
+        // Function to submit the RSVP to Firebase
+        async function submitRsvp(data, button) {
+            const originalText = button.textContent;
+            button.disabled = true;
+            button.textContent = 'Submitting...';
+            try {
+                await addDoc(rsvpsCollection, {
+                    ...data,
+                    submittedAt: serverTimestamp()
+                });
+                alert('Thank you for your response!');
+                showChoiceButtons(); // Go back to the main choice
+            } catch (error) {
+                console.error("Error submitting RSVP: ", error);
+                alert('Sorry, your RSVP could not be sent.');
+            } finally {
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        }
+
+        // --- Event Listeners for Buttons ---
+
+        // User clicks "Hadir"
+        btnHadir.addEventListener('click', () => {
+            hideElement(rsvpChoiceDiv);
+            showElement(rsvpDetailsForm);
+        });
+
+        // User clicks "Tak Hadir"
+        btnTakHadir.addEventListener('click', () => {
+            hideElement(rsvpChoiceDiv);
+            showElement(takHadirForm);
+        });
+
+        // User clicks "Batal" from the "Hadir" form
+        cancelHadirBtn.addEventListener('click', showChoiceButtons);
+
+        // User clicks "Batal" from the "Tak Hadir" form
+        cancelTakHadirBtn.addEventListener('click', showChoiceButtons);
+
+        // User submits the "Hadir" form
+        submitHadirBtn.addEventListener('click', () => {
+            const name = rsvpNameInput.value.trim();
+            if (!name) {
+                alert('Isi Nama penuh anda.');
+                return;
+            }
+            const rsvpData = {
+                name: name,
+                attendance: "Hadir",
+                phone: rsvpPhoneInput.value.trim(),
+                adults: parseInt(rsvpAdultsInput.value, 10),
+                children: parseInt(rsvpChildrenInput.value, 10)
+            };
+            submitRsvp(rsvpData, submitHadirBtn);
+        });
+
+        // User submits the "Tak Hadir" form
+        submitTakHadirBtn.addEventListener('click', () => {
+            const name = takHadirNameInput.value.trim();
+            if (!name) {
+                alert('Please enter your name.');
+                return;
+            }
+            const rsvpData = {
+                name: name,
+                attendance: "Tak Hadir",
+                adults: 0,
+                children: 0,
+                phone: ""
+            };
+            submitRsvp(rsvpData, submitTakHadirBtn);
+        });
+
+        // --- Wedding Data ---
+        const weddingData = {
+            groom: {
+                name: "MUHAMMAD YUNUS BIN <br>AHMAD SAMSUDIN",
+                openingName: "Yunus", // Short name for opening screen
+                photo: "gallery/YUNUS2.jpeg",
+            },
+            bride: {
+                name: "NURUL EZZA BINTI <br>AHMAD ISHAK",
+                openingName: "Ezza", // Short name for opening screen
+                photo: "gallery/YOI1.jpeg",
+            },
+            hero: { date: "07.12.2025 (AHAD)" },
+            events: [
+                /*  {
+                      title: "Majlis Akad Nikah",
+                      date: "Jumaat, 05 Disember 2025",
+                      time: "9:00 AM",
+                      venue: "Jabatan Hal Ehwal Agama Islam Negeri Sembilan",
+                      // MODIFIED: Use a links object
+                      links: {
+                          googleMaps: "https://maps.google.com/?cid=8273813014781593779&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ",
+                          waze: "https://www.waze.com/ul?q=Jabatan%20Hal%20Ehwal%20Agama%20Islam%20Negeri%20Sembilan%20(JHEAINS)"
+                      }
+                  },*/
+                {
+                    title: "Majlis Resepsi",
+                    date: "Ahad, 07 Disember 2025",
+                    time: "11:00 AM - 4:00 PM",
+                    sanding : "12:30 PM",
+                    venue: "Galeri Diraja Tuanku Ja'afar, Seremban",
+                    // MODIFIED: Use a links object
+                    links: {
+                        googleMaps: "https://maps.google.com/?cid=10810476921636405904&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ",
+                        waze: "https://www.waze.com/ul?q=Royal%20Gallery%20Tuanku%20Ja'afar"
+                    }
+                }
+            ],
+            galleryImages: [
+                'gallery/_MG_9867.JPG',
+                'gallery/_MG_9807.JPG',
+                'gallery/_MG_9826.JPG',
+                'gallery/_MG_9851.JPG',
+                'gallery/_MG_9867.JPG',
+                'gallery/_MG_9872.JPG',
+            ],
+            contacts: [
+                {
+                    name: "Ahmad Ishak",
+                    relation: "Bapa",
+                    phone: "60136612837",
+                    displayPhone: "013-6612837"
+                },
+                {
+                    name: "Nor Aizah",
+                    relation: "Ibu",
+                    phone: "60129796551",
+                    displayPhone: "012-9796551"
+                },
+                {
+                    name: "Mohamad Khaiyum",
+                    relation: "Adik",
+                    phone: "60197929409",
+                    displayPhone: "019-7929409"
+                },
+                {
+                    name: "Khushairi",
+                    relation: "Adik",
+                    phone: "60196700813",
+                    displayPhone: "019-6700813"
+                },
+                {
+                    name: "Khair Iman",
+                    relation: "Adik",
+                    phone: "60196094839",
+                    displayPhone: "019-6094839"
+                }
+            ],
+            targetDate: '2025-12-05T09:00:00',
+        };
+
+        // --- MODIFIED: Populate Static Content ---
+        // Use the short names for the opening screen
+        document.getElementById('openingBrideName').textContent = weddingData.bride.openingName;
+        document.getElementById('openingGroomName').textContent = weddingData.groom.openingName;
+
+        // MODIFIED: Use the short names for the main hero section as well
+        document.getElementById('brideName').textContent = weddingData.bride.openingName;
+        document.getElementById('groomName').textContent = weddingData.groom.openingName;
+
+        // Use the short names for the footer
+        document.getElementById('footerBrideName').textContent = weddingData.bride.openingName;
+        document.getElementById('footerGroomName').textContent = weddingData.groom.openingName;
+        document.getElementById('heroDate').textContent = weddingData.hero.date;
+
+        // This part populates the "Pasangan Mempelai" section with photos and short names
+        const coupleContainer = document.getElementById('coupleDetails');
+        coupleContainer.innerHTML = `
+    <div class="person">
+        <img src="${weddingData.bride.photo}" alt="${weddingData.bride.name}">
+        <h3>${weddingData.bride.name}</h3>
+        </div>
+        <div class="couple-ampersand">&</div>
+    <div class="person">
+        <img src="${weddingData.groom.photo}" alt="${weddingData.groom.name}">
+        <h3>${weddingData.groom.name}</h3>
+        </div>
+`;
+
+        // --- MODIFIED: Events Container Population ---
+        const eventsContainer = document.getElementById('eventsContainer');
+        weddingData.events.forEach(event => {
+            eventsContainer.innerHTML += `
+        <div class="event-card">
+            <h3>${event.title}</h3>
+            <p><strong>Tarikh:</strong> ${event.date}</p>
+            <p><strong>Masa:</strong> ${event.time}</p>
+            <p><strong>Bersanding:</strong> ${event.sanding}</p>
+            <p><strong>Tempat:</strong> ${event.venue}</p>
+            <div class="map-buttons">
+                <a href="${event.links.googleMaps}" target="_blank" class="button">
+                    <img src="gallery/google-maps.png" alt="Google Maps" style="height:20px; width:auto;">Google Maps
+                    
+                </a>
+                <a href="${event.links.waze}" target="_blank" class="button">
+                    <img src="gallery/waze.png" alt="Waze" style="height:20px; width:auto;">Waze
+                    
+                </a>
+            </div>
+        </div>
+    `;
+        });
+        // --- Countdown Logic ---
+        const target = new Date(weddingData.targetDate);
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = target - now;
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                document.getElementById('countdown-days').textContent = days;
+                document.getElementById('countdown-hours').textContent = hours;
+                document.getElementById('countdown-minutes').textContent = minutes;
+                document.getElementById('countdown-seconds').textContent = seconds;
+            } else {
+                clearInterval(timer);
+            }
+        }, 1000);
+
+        // =================================================================
+        // === UPDATED: Opening Screen and Music Playlist Logic ===
+        // =================================================================
+        const openInvitationBtn = document.getElementById('openInvitationBtn');
+        const openingOverlay = document.getElementById('opening-overlay');
+        const mainContent = document.querySelector('main');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const musicToggleButton = document.getElementById('musicToggleButton');
+        const floatingNav = document.getElementById('floatingNav');
+
+        let isPlaying = false;
+        let currentSongIndex = 0; // Keep track of the current song
+
+        // --- Your Playlist (Add your songs here) ---
+        const playlist = [
+            'cicak.mp3',
+            'CHF.mp3',
+            'ATY.mp3',
+        ];
+
+        // Set the first song as the source
+        audioPlayer.src = playlist[currentSongIndex];
+
+        // Function to play the next song in the list
+        function playNextSong() {
+            currentSongIndex++;
+            // If we've reached the end of the playlist, loop back to the start
+            if (currentSongIndex >= playlist.length) {
+                currentSongIndex = 0;
+            }
+            audioPlayer.src = playlist[currentSongIndex];
+            audioPlayer.play();
+        }
+
+        // Listen for when a song has finished playing
+        audioPlayer.addEventListener('ended', () => {
+            playNextSong();
+        });
+
+        // When the user clicks "Open Invitation"
+        openInvitationBtn.addEventListener('click', () => {
+            openingOverlay.style.opacity = '0';
+            setTimeout(() => openingOverlay.style.display = 'none', 1500);
+
+            mainContent.style.opacity = '1';
+            floatingNav.style.opacity = '1';
+
+            audioPlayer.play();
+            isPlaying = true;
+            musicToggleButton.querySelector('span').textContent = '⏸️';
+        });
+
+        // For the floating play/pause button
+        musicToggleButton.addEventListener('click', () => {
+            if (isPlaying) {
+                audioPlayer.pause();
+                isPlaying = false;
+                musicToggleButton.querySelector('span').textContent = '🎵';
+            } else {
+                audioPlayer.play();
+                isPlaying = true;
+                musicToggleButton.querySelector('span').textContent = '⏸️';
+            }
+        });
+
+        // --- AOS Animation Initialization ---
+        AOS.init({ duration: 800, once: true });
+
+        // --- Slideshow Logic ---
+        const galleryWrapper = document.getElementById('gallery-wrapper');
+        weddingData.galleryImages.forEach(src => {
+            galleryWrapper.innerHTML += `<div class="swiper-slide"><img src="${src}" alt="Gallery image" /></div>`;
+        });
+
+        // MODIFIED: Added autoplay option
+        const swiper = new Swiper(".mySwiper", {
+            loop: true,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev"
+            },
+            // ADD THIS BLOCK
+            autoplay: {
+                delay: 5000, // Time in milliseconds (5000ms = 5 seconds)
+                disableOnInteraction: false, // Autoplay will not be disabled after user interactions
+            },
+        });
+
+        // --- Guest Wishes Logic (Firebase) ---
+        const wishesList = document.getElementById('wishesList');
+        const submitButton = document.getElementById('submitWishBtn');
+        const newWishNameInput = document.getElementById('wishName');
+        const newWishMessageInput = document.getElementById('wishMessage');
+        const wishesCollection = collection(db, "wishes");
+
+        function createWishCard(wish) {
+            const card = document.createElement('div');
+            card.className = 'wish-card';
+            card.setAttribute('data-aos', 'fade-up');
+            card.innerHTML = `<h4>${wish.name}</h4><p>"${wish.message}"</p>`;
+            return card;
+        }
+
+        const q = query(wishesCollection, orderBy("submittedAt", "desc"));
+        onSnapshot(q, (snapshot) => {
+            wishesList.innerHTML = '';
+            snapshot.forEach((doc) => {
+                const wish = doc.data();
+                const wishCard = createWishCard(wish);
+                wishesList.appendChild(wishCard);
+            });
+            setTimeout(() => AOS.refreshHard(), 100);
+        });
+
+        async function submitWish(name, message) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            try {
+                await addDoc(wishesCollection, { name: name, message: message, submittedAt: serverTimestamp() });
+                newWishNameInput.value = '';
+                newWishMessageInput.value = '';
+            } catch (error) {
+                console.error("Error submitting wish: ", error);
+                alert('Sorry, your wish could not be sent.');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Hantar Ucapan';
+            }
+        }
+
+        submitButton.addEventListener('click', () => {
+            const name = newWishNameInput.value.trim();
+            const message = newWishMessageInput.value.trim();
+            if (name && message) {
+                submitWish(name, message);
+            }
+        });
+
+        // --- Smooth Scroll Logic ---
+        document.querySelector('.scroll-down').addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector('#couple').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // =================================================================
+        // === NEW: POPULATE CONTACTS LOGIC ===
+        // =================================================================
+        const contactList = document.getElementById('contact-list');
+        weddingData.contacts.forEach(person => {
+            const whatsappLink = `https://wa.me/${person.phone}`;
+            // Create list items instead of divs
+            contactList.innerHTML += `
+          <li class="contact-list-item">
+              <div class="contact-info">
+                  <p class="name">${person.name} (${person.relation})</p>
+                  <p>${person.displayPhone}</p>
+              </div>
+              <a href="${whatsappLink}" target="_blank" class="button">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="height:16px; width:16px; vertical-align:middle; margin-right:5px;">
+                  <span>WhatsApp</span>
+              </a>
+          </li>
+      `;
+        });
+
+        // =================================================================
+        // === NEW: SMOOTH SCROLL FOR FLOATING NAVIGATION ===
+        // =================================================================
+        document.querySelectorAll('.floating-nav a.nav-item').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault(); // Stop the default jump
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+
+    </script>
+</body>
+
+</html>
